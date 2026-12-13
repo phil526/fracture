@@ -785,6 +785,37 @@ body:not(.engaged) #hud,
   }
 }
 
+/* The selected control scheme follows the last input. */
+#front #controllerHints, #controllerGuide, .controller #front #keyboardHints,
+.controller #touch, .controller #guide, .controller #hud #swap {display:none}
+@media (min-height:571px) and (min-width:600px) {
+  .controller #front #controllerHints {display:flex}
+}
+#controllerHints kbd {font-weight:bold}
+#controllerHints span:nth-child(2) kbd {color:#9edd86}
+#controllerHints span:nth-child(3) kbd {color:#ff997f}
+.controller :is(#front,#missions,#menu,#story) :is(a,button,input):focus {
+  outline:2px solid #fff;
+  outline-offset:3px;
+  box-shadow:0 0 0 4px #071521;
+}
+.controller #menu #guide:not([hidden]) + #controllerGuide {display:block}
+#controllerGuide div {display:flex;justify-content:space-between;gap:8px;padding:5px 0;border-bottom:1px solid #ffffff20;font-size:11px}
+#controllerGuide span {color:#ffb951}
+.controller #grenade {left:auto;right:3vw;bottom:calc(5vh + 46px);width:auto;height:34px;border-radius:0;pointer-events:none}
+.controller #grenade small,.controller #patientKeys {display:block}
+.controller #cutSkip:before {content:"A";border:1px solid #acdf8b;border-radius:50%;width:18px;height:18px;line-height:18px;color:#acdf8b}
+@media (max-height:570px) {
+ .controller #menu #guide:not([hidden]) + #controllerGuide {display:none}
+}
+
+#controllerAudio {
+  position:fixed;z-index:20;top:2vh;left:50%;transform:translateX(-50%);
+  padding:0 18px;min-height:44px;font:700 15px bar;letter-spacing:1.1px;
+  border:1px solid #ffb335;color:#ffcb71;background:#081420ed;
+}
+.controller #bindings span {white-space:nowrap}
+
 #missions,
 #story {
   position: fixed;
@@ -1418,7 +1449,7 @@ body:not(.engaged) #hud,
   }
 }
 
-</style><link rel="preload" href="./media/game-a6160a99e0545eee.js" as="script"></head><body>
+</style><link rel="preload" href="./media/game-a80de9ac76549748.js" as="script"></head><body>
 <div id="shade"></div><div id="hurt"></div><div id="white"></div>
 <main id="front" aria-label="Main menu">
   <div class="weather" aria-hidden="true"></div>
@@ -1580,7 +1611,12 @@ body:not(.engaged) #hud,
     </button>
   </section>
 
-  <footer>
+  <footer id="controllerHints">
+    <span><kbd>LS</kbd> NAVIGATE</span>
+    <span><kbd>A</kbd> SELECT</span>
+    <span><kbd>B</kbd> BACK</span>
+  </footer>
+  <footer id="keyboardHints">
     <span><kbd>↑</kbd><kbd>↓</kbd> NAVIGATE</span
     ><span><kbd>ENTER</kbd> SELECT</span
     ><span id="escHint" hidden><kbd>ESC</kbd> BACK</span>
@@ -1610,7 +1646,7 @@ body:not(.engaged) #hud,
   }
 </script>
 <script id="filmFiles" type="application/json">{"rescue":"./media/image-2b770f7eb5fa0649.jpg","airborne":"./media/film-f8bdcdc16d1103f8.mp3","01-in":"./media/film-0a22a1a589e75f17.mp4","harbor":"./media/film-bebdd0fc08ce66f8.mp4","vale":"./media/film-600ddc87c1678d4d.mp4","mako":"./media/film-3084debe5a134f5b.mp4","02-in":"./media/film-16a90c1eb6e823e7.mp4","02-out":"./media/film-8fd2d9bfc5448a0b.mp4","03-in":"./media/film-4576b7837f1e853d.mp4","03-out":"./media/film-c80d4ab3e63d868e.mp4","04-in":"./media/film-b9b015d122637227.mp4","04-out":"./media/film-a14e41fad9dfa2fe.mp4","05-in":"./media/film-639adb03fa50b32b.mp4","05-out":"./media/film-c91644c5be93d7bc.mp4","06-in":"./media/film-beb3cb0f93ecaee1.mp4","06-out":"./media/film-59f5e2bfa7f4c82d.mp4","07-in":"./media/film-59e3a26fbb06afe0.mp4","07-out":"./media/film-dc623e6202591a9e.mp4","08-in":"./media/film-cdc75a487a66adb0.mp4","08-out":"./media/film-0470477ba40ba03d.mp4","09-in":"./media/film-409b4907fecf2635.mp4","09-out":"./media/film-81e737cd6f83a256.mp4","10-in":"./media/film-c026b5d65d8bb345.mp4","10-out":"./media/film-c748cda877f7bc40.mp4"}</script><script id="audioBank" type="application/json"></script>
-<script src="./media/game-a6160a99e0545eee.js"></script></body></html>
+<script src="./media/game-a80de9ac76549748.js"></script></body></html>
 
 <!--
 Copyright 2017 The Barlow Project Authors (https://github.com/jpt/barlow) BarlowCondensed-ThinItalic.ttf: Copyright 2017 The Barlow Project Authors (https://github.com/jpt/barlow) BarlowCondensed-ExtraLight.ttf: Copyright 2017 The Barlow Project Authors (https://github.com/jpt/barlow) BarlowCondensed-ExtraLightItalic.ttf: Copyright 2017 The Barlow Project Authors (https://github.com/jpt/barlow) BarlowCondensed-Light.ttf: Copyright 2017 The Barlow Project Authors (https://github.com/jpt/barlow) BarlowCondensed-LightItalic.ttf: Copyright 2017 The Barlow Project Authors (https://github.com/jpt/barlow) BarlowCondensed-Regular.ttf: Copyright 2017 The Barlow Project Authors (https://github.com/jpt/barlow) BarlowCondensed-Italic.ttf: Copyright 2017 The Barlow Project Authors (https://github.com/jpt/barlow) BarlowCondensed-Medium.ttf: Copyright 2017 The Barlow Project Authors (https://github.com/jpt/barlow) BarlowCondensed-MediumItalic.ttf: Copyright 2017 The Barlow Project Authors (https://github.com/jpt/barlow) BarlowCondensed-SemiBold.ttf: Copyright 2017 The Barlow Project Authors (https://github.com/jpt/barlow) BarlowCondensed-SemiBoldItalic.ttf: Copyright 2017 The Barlow Project Authors (https://github.com/jpt/barlow) BarlowCondensed-Bold.ttf: Copyright 2017 The Barlow Project Authors (https://github.com/jpt/barlow) BarlowCondensed-BoldItalic.ttf: Copyright 2017 The Barlow Project Authors (https://github.com/jpt/barlow) BarlowCondensed-ExtraBold.ttf: Copyright 2017 The Barlow Project Authors (https://github.com/jpt/barlow) BarlowCondensed-ExtraBoldItalic.ttf: Copyright 2017 The Barlow Project Authors (https://github.com/jpt/barlow) BarlowCondensed-Black.ttf: Copyright 2017 The Barlow Project Authors (https://github.com/jpt/barlow) BarlowCondensed-BlackItalic.ttf: Copyright 2017 The Barlow Project Authors (https://github.com/jpt/barlow)
