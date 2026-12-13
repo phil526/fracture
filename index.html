@@ -1209,16 +1209,16 @@ body:not(.engaged) #hud,
 .watching #front {
   visibility: hidden;
 }
-#missions[data-id="1"],#deploying[data-id="1"]{--shot:url(./media/image-3823c97e8c46fd7c.jpg)}
-#missions[data-id="2"],#deploying[data-id="2"]{--shot:url(./media/image-d888d0f6ff11d6e8.jpg)}
-#missions[data-id="3"],#deploying[data-id="3"]{--shot:url(./media/image-3150bf86e98bf854.jpg)}
-#missions[data-id="4"],#deploying[data-id="4"]{--shot:url(./media/image-0e9ff8d72c70249e.jpg)}
-#missions[data-id="5"],#deploying[data-id="5"]{--shot:url(./media/image-3412df36054c50e8.jpg)}
-#missions[data-id="6"],#deploying[data-id="6"]{--shot:url(./media/image-053398e2a6438f6f.jpg)}
-#missions[data-id="7"],#deploying[data-id="7"]{--shot:url(./media/image-fcba83111c97577a.jpg)}
-#missions[data-id="8"],#deploying[data-id="8"]{--shot:url(./media/image-7b30abf8d354a0ef.jpg)}
-#missions[data-id="9"],#deploying[data-id="9"]{--shot:url(./media/image-7c40b30dac4b84cf.jpg)}
-#missions[data-id="10"],#deploying[data-id="10"]{--shot:url(./media/image-2ce65e9d83d201ef.jpg)}
+#missions[data-id="1"],#deploying[data-id="1"],#cinematic[data-id="1"]{--shot:url(./media/image-3823c97e8c46fd7c.jpg)}
+#missions[data-id="2"],#deploying[data-id="2"],#cinematic[data-id="2"]{--shot:url(./media/image-d888d0f6ff11d6e8.jpg)}
+#missions[data-id="3"],#deploying[data-id="3"],#cinematic[data-id="3"]{--shot:url(./media/image-3150bf86e98bf854.jpg)}
+#missions[data-id="4"],#deploying[data-id="4"],#cinematic[data-id="4"]{--shot:url(./media/image-0e9ff8d72c70249e.jpg)}
+#missions[data-id="5"],#deploying[data-id="5"],#cinematic[data-id="5"]{--shot:url(./media/image-3412df36054c50e8.jpg)}
+#missions[data-id="6"],#deploying[data-id="6"],#cinematic[data-id="6"]{--shot:url(./media/image-053398e2a6438f6f.jpg)}
+#missions[data-id="7"],#deploying[data-id="7"],#cinematic[data-id="7"]{--shot:url(./media/image-fcba83111c97577a.jpg)}
+#missions[data-id="8"],#deploying[data-id="8"],#cinematic[data-id="8"]{--shot:url(./media/image-7b30abf8d354a0ef.jpg)}
+#missions[data-id="9"],#deploying[data-id="9"],#cinematic[data-id="9"]{--shot:url(./media/image-7c40b30dac4b84cf.jpg)}
+#missions[data-id="10"],#deploying[data-id="10"],#cinematic[data-id="10"]{--shot:url(./media/image-2ce65e9d83d201ef.jpg)}
 
 #deploying[data-id] {
   z-index: 12;
@@ -1245,7 +1245,180 @@ body:not(.engaged) #hud,
   letter-spacing: 0.1em;
 }
 
-</style><link rel="preload" href="./media/game-251ec74dbd6add5f.js" as="script"></head><body>
+#cinematic {
+  position: fixed;
+  inset: 0;
+  padding: 0;
+  border: 0;
+  margin: 0;
+  width: 100%;
+  height: 100%;
+  max-width: none;
+  max-height: none;
+  overflow: hidden;
+  background: #020508;
+  color: #f6f6f1;
+  font-family: mono;
+}
+#cinematic[open] {
+  display: grid;
+  place-items: center;
+}
+#cinematic::backdrop {
+  background: black;
+}
+#cinematic .scope {
+  width: min(100vw, 237vh);
+  aspect-ratio: 64/27;
+  position: relative;
+}
+#cinematic video {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+#cinematic.still .scope {
+  background:
+    linear-gradient(#0204074d, #020407a6),
+    var(--shot) center / cover;
+}
+#cinematic .roll {
+  position: absolute;
+  top: 10%;
+  left: 5%;
+  border-left: 3px solid var(--accent);
+  padding: 2px 0 3px 1.5vw;
+  text-shadow:
+    0 2px 8px #010304,
+    0 0 19px #000;
+}
+#cinematic .roll strong {
+  font: 700 clamp(23px, 4.7vw, 10vh) / 0.95 bar;
+  letter-spacing: 0.03em;
+}
+#cinematic .roll small {
+  font: 500 clamp(9px, 1.09vw, 2.3vh) mono;
+  letter-spacing: 0.116em;
+  color: #ffd68e;
+  white-space: pre;
+}
+#cinematic .transmission {
+  position: absolute;
+  top: calc(100% + 1.55vh);
+  left: 50%;
+  transform: translateX(-50%);
+  width: max-content;
+  max-width: 88vw;
+  text-align: center;
+  font:
+    500 clamp(14px, 1.56vw, 2.9vh) / 1.34 system-ui,
+    sans-serif;
+  text-wrap: balance;
+}
+#cinematic .transmission b {
+  color: #ffc35f;
+  margin-right: 0.7em;
+  letter-spacing: 0.12em;
+  font-size: 0.92em;
+}
+#cutSkip {
+  position: absolute;
+  right: max(2vw, env(safe-area-inset-right));
+  top: max(2vh, env(safe-area-inset-top));
+  height: 48px;
+  padding: 0 16px;
+  display: flex;
+  gap: 8px;
+  font: 700 15px bar;
+  color: #fff;
+  background: #070d1299;
+  border: 1px solid #ffffff4d;
+}
+#cutSkip svg {
+  width: 15px;
+  fill: var(--accent);
+}
+#cutSkip:focus {
+  outline: none;
+}
+#cutSkip:hover {
+  border-color: var(--accent);
+}
+.reelTime {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  width: 100%;
+  transform-origin: left;
+  height: 2px;
+  background: #efab47;
+}
+@media (min-aspect-ratio: 184/100), (max-height: 450px) {
+  #cinematic .transmission {
+    top: auto;
+    bottom: 4%;
+    padding: 4px 10px;
+    background: #05080bd9;
+  }
+  #cinematic .roll {
+    max-width: 70vw;
+  }
+}
+@media (max-aspect-ratio: 1/1) {
+  #cinematic .roll {
+    top: auto;
+    bottom: 112%;
+  }
+  #cinematic .transmission b {
+    display: block;
+    margin-bottom: 6px;
+  }
+}
+
+#story.clip,
+#harbor {
+  isolation: isolate;
+}
+.boatAngle {
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  inset: 0;
+  pointer-events: none;
+  background: #020508;
+  object-fit: contain;
+  z-index: -2;
+}
+#story.clip::before,
+#harbor::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  background: linear-gradient(transparent 52%, rgba(2, 7, 10, 0.88) 96%);
+}
+#story.clip .script {
+  text-shadow: 0 2px 7px #010203;
+}
+#story.clip #snapshot {
+  width: min(19vw, 30vh);
+  top: 5%;
+  right: 5%;
+}
+@media (max-aspect-ratio: 4/5) {
+  #story.clip #snapshot {
+    width: min(43vw, 30vh);
+    top: 1.5%;
+    right: 9vw;
+  }
+  #story.clip .script {
+    padding-bottom: 1vh;
+  }
+}
+
+</style><link rel="preload" href="./media/game-a6160a99e0545eee.js" as="script"></head><body>
 <div id="shade"></div><div id="hurt"></div><div id="white"></div>
 <main id="front" aria-label="Main menu">
   <div class="weather" aria-hidden="true"></div>
@@ -1436,8 +1609,8 @@ body:not(.engaged) #hud,
     document.getElementById("arcadeLink").hidden = false;
   }
 </script>
-<script id="audioBank" type="application/json"></script>
-<script src="./media/game-251ec74dbd6add5f.js"></script></body></html>
+<script id="filmFiles" type="application/json">{"rescue":"./media/image-2b770f7eb5fa0649.jpg","airborne":"./media/film-f8bdcdc16d1103f8.mp3","01-in":"./media/film-0a22a1a589e75f17.mp4","harbor":"./media/film-bebdd0fc08ce66f8.mp4","vale":"./media/film-600ddc87c1678d4d.mp4","mako":"./media/film-3084debe5a134f5b.mp4","02-in":"./media/film-16a90c1eb6e823e7.mp4","02-out":"./media/film-8fd2d9bfc5448a0b.mp4","03-in":"./media/film-4576b7837f1e853d.mp4","03-out":"./media/film-c80d4ab3e63d868e.mp4","04-in":"./media/film-b9b015d122637227.mp4","04-out":"./media/film-a14e41fad9dfa2fe.mp4","05-in":"./media/film-639adb03fa50b32b.mp4","05-out":"./media/film-c91644c5be93d7bc.mp4","06-in":"./media/film-beb3cb0f93ecaee1.mp4","06-out":"./media/film-59f5e2bfa7f4c82d.mp4","07-in":"./media/film-59e3a26fbb06afe0.mp4","07-out":"./media/film-dc623e6202591a9e.mp4","08-in":"./media/film-cdc75a487a66adb0.mp4","08-out":"./media/film-0470477ba40ba03d.mp4","09-in":"./media/film-409b4907fecf2635.mp4","09-out":"./media/film-81e737cd6f83a256.mp4","10-in":"./media/film-c026b5d65d8bb345.mp4","10-out":"./media/film-c748cda877f7bc40.mp4"}</script><script id="audioBank" type="application/json"></script>
+<script src="./media/game-a6160a99e0545eee.js"></script></body></html>
 
 <!--
 Copyright 2017 The Barlow Project Authors (https://github.com/jpt/barlow) BarlowCondensed-ThinItalic.ttf: Copyright 2017 The Barlow Project Authors (https://github.com/jpt/barlow) BarlowCondensed-ExtraLight.ttf: Copyright 2017 The Barlow Project Authors (https://github.com/jpt/barlow) BarlowCondensed-ExtraLightItalic.ttf: Copyright 2017 The Barlow Project Authors (https://github.com/jpt/barlow) BarlowCondensed-Light.ttf: Copyright 2017 The Barlow Project Authors (https://github.com/jpt/barlow) BarlowCondensed-LightItalic.ttf: Copyright 2017 The Barlow Project Authors (https://github.com/jpt/barlow) BarlowCondensed-Regular.ttf: Copyright 2017 The Barlow Project Authors (https://github.com/jpt/barlow) BarlowCondensed-Italic.ttf: Copyright 2017 The Barlow Project Authors (https://github.com/jpt/barlow) BarlowCondensed-Medium.ttf: Copyright 2017 The Barlow Project Authors (https://github.com/jpt/barlow) BarlowCondensed-MediumItalic.ttf: Copyright 2017 The Barlow Project Authors (https://github.com/jpt/barlow) BarlowCondensed-SemiBold.ttf: Copyright 2017 The Barlow Project Authors (https://github.com/jpt/barlow) BarlowCondensed-SemiBoldItalic.ttf: Copyright 2017 The Barlow Project Authors (https://github.com/jpt/barlow) BarlowCondensed-Bold.ttf: Copyright 2017 The Barlow Project Authors (https://github.com/jpt/barlow) BarlowCondensed-BoldItalic.ttf: Copyright 2017 The Barlow Project Authors (https://github.com/jpt/barlow) BarlowCondensed-ExtraBold.ttf: Copyright 2017 The Barlow Project Authors (https://github.com/jpt/barlow) BarlowCondensed-ExtraBoldItalic.ttf: Copyright 2017 The Barlow Project Authors (https://github.com/jpt/barlow) BarlowCondensed-Black.ttf: Copyright 2017 The Barlow Project Authors (https://github.com/jpt/barlow) BarlowCondensed-BlackItalic.ttf: Copyright 2017 The Barlow Project Authors (https://github.com/jpt/barlow)
