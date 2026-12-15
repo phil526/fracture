@@ -569,7 +569,7 @@ body:not(.engaged) #hud,
   height: clamp(42px, 5.4vh, 60px);
   font-size: 18px;
 }
-#bindings div,
+#bindRows > div,
 #preferences label,
 #preferences button[aria-pressed] {
   color: #f1f6f6;
@@ -835,6 +835,66 @@ body:not(.engaged) #hud,
   border:1px solid #ffb335;color:#ffcb71;background:#081420ed;
 }
 .controller #bindings span {white-space:nowrap}
+
+/* Input profiles share the same panel in the lobby and during a pause. */
+#front.editing {
+  display:flex; z-index:6; justify-content:center;
+  background:#04101ac9; backdrop-filter:blur(7px);
+}
+#front.editing :is(header,footer,.weather), #front.editing:before {display:none}
+#front #details:has(#devices:not([hidden])) {
+  --inset:clamp(14px,3vh,28px);
+  display:flex; flex-direction:column; overflow:hidden;
+  width:min(510px,100%);padding:var(--inset) var(--inset) 0;
+  background:#06121bf7;overscroll-behavior:contain;
+  scrollbar-color:#778994 #0a1922;
+}
+#details:has(#devices:not([hidden])) h2 {margin:5px 0 .24em;font-size:clamp(28px,4.6vh,46px)}
+#devices {
+  display:grid;grid-template-columns:1.5fr 1fr 1fr;gap:4px;
+  flex-shrink:0;background:#07131c;padding:8px 0;
+}
+#details #devices button{
+  padding:0 3px;min-height:42px;height:5vh;font:700 clamp(13px,2vh,18px) bar;letter-spacing:.04em;
+  border:1px solid #a2c1d335;background:#132430;color:#c9d6df;
+}
+#details #devices button[aria-pressed=true] {color:#101820;background:var(--gold);border-color:var(--gold)}
+#details #devices button:hover{border-color:var(--gold)}
+#details :is(#bindings,#preferences) {overflow-y:auto;scrollbar-width:thin;overscroll-behavior:contain;padding:0 8px 4px 3px;scrollbar-color:#778994 #0a1922}
+#details :is(button,input){scroll-margin-block:6px}
+#details #bindRows button {
+  display:flex;align-items:center;justify-content:space-between;gap:8px;
+  padding:0 4px;height:clamp(44px,5.3vh,54px);
+  border:0;border-bottom:1px solid #a7cad329;background:none;
+  color:#f2f5f6;font:15px Arial,sans-serif;letter-spacing:0;text-align:left;
+}
+#details #bindRows button:hover, #details #bindRows button:focus-visible{background:#22425466}
+#details #bindRows button span {
+  padding:6px 10px;min-width:46px;text-align:center;
+  border:1px solid #ffbf554d;background:#131b21;box-shadow:0 2px #ffb3354d;
+}
+#bindHelp,.inputHelp,#captureInfo{color:#b3c6d2;font:14px/1.4 Arial,sans-serif;margin:6px 0 8px}
+#details .inputHelp{font-size:13px;margin:6px 0}
+#preferences h3,#capture small{color:var(--gold);font:12px mono;letter-spacing:.16em;margin:20px 0 4px}
+#preferences label {padding:7px 0 0}
+#preferences input{margin:0 0 4px;height:28px}
+#preferences output{font-size:14px}
+#details #resetBindings,#details #defaults {margin-top:14px;font-size:16px}
+#front #details:has(#devices:not([hidden])) #back {
+  flex-shrink:0;width:100%;justify-content:flex-start;margin:8px 0 0;min-height:44px;
+  background:#07131c;z-index:1;border-top:1px solid #92bace42;
+}
+#pauseOptions {display:flex;gap:8px}
+#capture{--gold:#ffb335;color:#eef4f6;background:#08151e;border:1px solid #596773;border-top:3px solid var(--gold);width:min(400px,90vw);padding:24px}
+#capture::backdrop{background:#01080dd9}
+#capture h2{font:700 34px/1.1 bar;text-transform:uppercase;margin:12px 0}
+#capture button {width:100%;margin-top:20px;height:44px;background:#213340}
+#capture button:hover{background:#ffb335}
+@media(max-height:500px){#front #details:has(#devices:not([hidden]))>small{display:none}#devices{padding:4px 0}}
+
+@media(max-height:500px){#front #details:has(#devices:not([hidden])) h2{display:none}}
+#menu #guide span, #menu #controllerGuide span{text-align:right}
+#menu #guide div {gap:15px}
 
 #missions,
 #story {
@@ -1469,7 +1529,7 @@ body:not(.engaged) #hud,
   }
 }
 
-</style><link rel="preload" href="./media/game-2bd8acf46a45a130.js" as="script"></head><body>
+</style><link rel="preload" href="./media/game-827301ba60f5c797.js" as="script"></head><body>
 <div id="shade"></div><div id="hurt"></div><div id="white"></div>
 <main id="front" aria-label="Main menu">
   <div class="weather" aria-hidden="true"></div>
@@ -1600,7 +1660,16 @@ body:not(.engaged) #hud,
       </ol>
       <button id="briefLaunch" class="launch">START MISSION</button>
     </div>
-    <div id="bindings" hidden></div>
+    <nav id="devices" aria-label="Input profile" hidden>
+      <button data-device="keyboard">KEYS + MOUSE</button>
+      <button data-device="xbox">XBOX</button>
+      <button data-device="touch">TOUCH</button>
+    </nav>
+    <div id="bindings" hidden>
+      <p id="bindHelp" role="status"></p>
+      <div id="bindRows"></div>
+      <button id="resetBindings">RESET THIS LAYOUT</button>
+    </div>
     <div id="preferences" hidden>
       <label for="sensitivity"
         >Look sensitivity
@@ -1614,9 +1683,21 @@ body:not(.engaged) #hud,
         step="5"
         value="100"
       />
+      <label for="aimSensitivity">Aim sensitivity <output for="aimSensitivity"></output></label>
+      <input type="range" id="aimSensitivity" min="10" max="200" step="5" />
+      <button id="aimAssist" aria-pressed="false">Aim assist<span>OFF</span></button>
+      <p class="inputHelp">Gently guides your aim near visible enemies while aiming down sights.</p>
       <button id="invert" aria-pressed="false">
         Invert vertical look<span>OFF</span>
       </button>
+      <div id="padSettings" hidden>
+        <label for="moveDead">Left stick dead zone <output for="moveDead"></output></label>
+        <input type="range" id="moveDead" min="0" max="45" step="1" />
+        <label for="lookDead">Right stick dead zone <output for="lookDead"></output></label>
+        <input type="range" id="lookDead" min="0" max="45" step="1" />
+        <button id="swapSticks" aria-pressed="false">Swap movement and look sticks<span>OFF</span></button>
+      </div>
+      <h3>GENERAL</h3>
       <button id="gameAudio" aria-pressed="true">
         Game audio<span>ON</span>
       </button>
@@ -1624,7 +1705,7 @@ body:not(.engaged) #hud,
       <button id="subtitles" aria-pressed="true">
         Dialogue subtitles<span>ON</span>
       </button>
-      <button id="defaults">RESET TO DEFAULTS</button>
+      <button id="defaults">RESET ALL SETTINGS &amp; BINDINGS</button>
     </div>
     <button id="back">
       <svg viewBox="0 0 24 24"><path d="M21 12H3m7-7-7 7 7 7" /></svg> BACK
@@ -1643,6 +1724,11 @@ body:not(.engaged) #hud,
   </footer>
   <div id="menuNotice" role="status"></div>
 </main>
+
+<dialog id="capture" aria-labelledby="captureTitle" aria-describedby="captureInfo">
+    <small>CHANGE BINDING</small><h2 id="captureTitle"></h2>
+    <p id="captureInfo"></p><button id="cancelBind">CANCEL</button>
+  </dialog>
 
 <div id="deploying" role="status" hidden>DEPLOYING</div>
 <div id="lift" hidden><small>AURORA   /   EXPRESS</small><b id="floorNo">03</b>ASCENDING</div><div id="harbor" hidden><small>06:14 &nbsp; / &nbsp; OUTER HARBOR</small><b>VALE IS SAFE</b></div><div id="veil"></div><div id="hud" inert><div id="patient" hidden><span id="patientStatus"></span><b>VALE</b><span id="patientHealth">100</span><div id="patientMeter"><div id="patientFill"></div></div><span id="patientKeys">Q  HOLD / FOLLOW  ·  E  AID</span></div>
@@ -1671,14 +1757,14 @@ body:not(.engaged) #hud,
 <div id="notice"></div><div id="hint"></div><div id="boss" hidden>HOSTILE GUNSHIP<div></div></div></div>
 <div id="menu" hidden><section><small>FRACTURE &nbsp; // &nbsp; OPERATION HIGHRISE</small><h1 id="title">PAUSED</h1><p id="stats"></p>
 <div id="xpTally"><span>THIS RUN &nbsp;<span id="runXP"></span></span><span id="careerXP"></span></div>
-<div id="guide"></div><button id="resume">RESUME</button><button id="retry" hidden>RETRY CHECKPOINT</button><button id="restart">RESTART MISSION</button><button id="returnHome">MISSION SELECT</button></section></div>
+<div id="guide"></div><button id="resume">RESUME</button><button id="retry" hidden>RETRY CHECKPOINT</button><button id="restart">RESTART MISSION</button><div id="pauseOptions"><button data-edit="bindings">CONTROLS</button><button data-edit="preferences">SETTINGS</button></div><button id="returnHome">MISSION SELECT</button></section></div>
 <script type="text/javascript">
   if (["phil526.github.io", "trocaderoarcade.com", "www.trocaderoarcade.com"].includes(location.hostname)) {
     document.getElementById("arcadeLink").hidden = false;
   }
 </script>
 <script id="filmFiles" type="application/json">{"rescue":"./media/image-2b770f7eb5fa0649.jpg","airborne":"./media/film-f8bdcdc16d1103f8.mp3","01-in":"./media/film-0a22a1a589e75f17.mp4","harbor":"./media/film-bebdd0fc08ce66f8.mp4","vale":"./media/film-600ddc87c1678d4d.mp4","mako":"./media/film-3084debe5a134f5b.mp4","02-in":"./media/film-16a90c1eb6e823e7.mp4","02-out":"./media/film-8fd2d9bfc5448a0b.mp4","03-in":"./media/film-4576b7837f1e853d.mp4","03-out":"./media/film-c80d4ab3e63d868e.mp4","04-in":"./media/film-b9b015d122637227.mp4","04-out":"./media/film-a14e41fad9dfa2fe.mp4","05-in":"./media/film-639adb03fa50b32b.mp4","05-out":"./media/film-c91644c5be93d7bc.mp4","06-in":"./media/film-beb3cb0f93ecaee1.mp4","06-out":"./media/film-59f5e2bfa7f4c82d.mp4","07-in":"./media/film-59e3a26fbb06afe0.mp4","07-out":"./media/film-dc623e6202591a9e.mp4","08-in":"./media/film-cdc75a487a66adb0.mp4","08-out":"./media/film-0470477ba40ba03d.mp4","09-in":"./media/film-409b4907fecf2635.mp4","09-out":"./media/film-81e737cd6f83a256.mp4","10-in":"./media/film-c026b5d65d8bb345.mp4","10-out":"./media/film-c748cda877f7bc40.mp4"}</script><script id="audioBank" type="application/json"></script>
-<script src="./media/game-2bd8acf46a45a130.js"></script></body></html>
+<script src="./media/game-827301ba60f5c797.js"></script></body></html>
 
 <!--
 Copyright 2017 The Barlow Project Authors (https://github.com/jpt/barlow) BarlowCondensed-ThinItalic.ttf: Copyright 2017 The Barlow Project Authors (https://github.com/jpt/barlow) BarlowCondensed-ExtraLight.ttf: Copyright 2017 The Barlow Project Authors (https://github.com/jpt/barlow) BarlowCondensed-ExtraLightItalic.ttf: Copyright 2017 The Barlow Project Authors (https://github.com/jpt/barlow) BarlowCondensed-Light.ttf: Copyright 2017 The Barlow Project Authors (https://github.com/jpt/barlow) BarlowCondensed-LightItalic.ttf: Copyright 2017 The Barlow Project Authors (https://github.com/jpt/barlow) BarlowCondensed-Regular.ttf: Copyright 2017 The Barlow Project Authors (https://github.com/jpt/barlow) BarlowCondensed-Italic.ttf: Copyright 2017 The Barlow Project Authors (https://github.com/jpt/barlow) BarlowCondensed-Medium.ttf: Copyright 2017 The Barlow Project Authors (https://github.com/jpt/barlow) BarlowCondensed-MediumItalic.ttf: Copyright 2017 The Barlow Project Authors (https://github.com/jpt/barlow) BarlowCondensed-SemiBold.ttf: Copyright 2017 The Barlow Project Authors (https://github.com/jpt/barlow) BarlowCondensed-SemiBoldItalic.ttf: Copyright 2017 The Barlow Project Authors (https://github.com/jpt/barlow) BarlowCondensed-Bold.ttf: Copyright 2017 The Barlow Project Authors (https://github.com/jpt/barlow) BarlowCondensed-BoldItalic.ttf: Copyright 2017 The Barlow Project Authors (https://github.com/jpt/barlow) BarlowCondensed-ExtraBold.ttf: Copyright 2017 The Barlow Project Authors (https://github.com/jpt/barlow) BarlowCondensed-ExtraBoldItalic.ttf: Copyright 2017 The Barlow Project Authors (https://github.com/jpt/barlow) BarlowCondensed-Black.ttf: Copyright 2017 The Barlow Project Authors (https://github.com/jpt/barlow) BarlowCondensed-BlackItalic.ttf: Copyright 2017 The Barlow Project Authors (https://github.com/jpt/barlow)
