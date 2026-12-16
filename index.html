@@ -101,6 +101,8 @@ h1{font-size:54px;margin:5px 0 10px;line-height:1}
 #escortTag:after{content:'';display:block;border:5px solid transparent;border-top-color:#79ffdc;width:0;margin:3px auto}
 #use{top:70%;color:#9affdf;border-bottom:2px solid #76efd3;font:13px mono;padding:9px 18px;letter-spacing:1px;white-space:nowrap}
 #instruction{top:75%;font-size:11px;letter-spacing:1px}
+#hud:has(#use:not([hidden])) #instruction{display:none}
+@media(pointer:coarse){#hud #use{max-width:48vw;height:auto;min-height:48px;white-space:normal;line-height:1.15}}
 #instruction.alert{top:64%;font:600 clamp(10px,1.2vw,14px)/1.3 mono,monospace;max-width:47vw;padding:.42em .9em;color:#fff4d9;background:#0c131dee;border-left:3px solid #ffad37;pointer-events:none}
 #radio{top:83%;max-width:600px;width:52vw;text-wrap:balance;font:16px/1.42 Arial,sans-serif;text-shadow:0 1px 3px black}
 #radio span{background:#06101ac7;padding:3px 8px;box-decoration-break:clone;-webkit-box-decoration-break:clone}
@@ -1530,7 +1532,34 @@ body:not(.engaged) #hud,
   }
 }
 
-</style><link rel="preload" href="./media/game-4fe09b830fff633c.js" as="script"></head><body>
+#fieldDesk{position:absolute;inset:0;z-index:7;display:grid;place-items:center;background:linear-gradient(105deg,#030b13b0,#030b134d),radial-gradient(ellipse,transparent,#050b1199);padding:3vh 5vw;color:#eff7f4;font:500 12px mono;pointer-events:auto}
+#fieldDesk article{--ink:#86f4dd;position:relative;width:min(590px,90vw);max-height:94vh;overflow:auto;box-sizing:border-box;background:repeating-linear-gradient(transparent 0 3px,#92eaff05 3px 4px),linear-gradient(123deg,#16272cfa,#09161cf7 70%);box-shadow:0 14px 65px #000a;border:1px solid #b9ede743;border-top:3px solid var(--ink);padding:clamp(16px,4vmin,32px);text-align:left}
+#fieldDesk[data-kind=power] article{--ink:#ffba55}
+#fieldDesk[data-kind=files] article,#fieldDesk[data-kind=search] article{--ink:#edbf7f;background:linear-gradient(140deg,#302c25fa,#131b20fc)}
+#fieldPlace{display:block;letter-spacing:.18em;font-size:11px;text-transform:uppercase;color:var(--ink);padding-right:43px}
+#fieldTitle{font:700 clamp(26px,6vmin,39px)/1 bar;text-transform:uppercase;margin:16px 0 10px}
+#fieldText{font:normal clamp(15px,2.4vmin,18px)/1.4 Arial;margin:0;max-width:50ch;color:#dae4e6}
+#fieldCode:not(:empty){display:block;border-block:1px solid #ffffff26;color:var(--ink);font:500 clamp(14px,3.1vmin,21px) mono;letter-spacing:.13em;padding:.54em 0;margin-top:15px}
+#fieldPhoto{float:right;width:23%;height:116px;object-fit:cover;filter:grayscale(.8);margin:10px 0 10px 18px;border:1px solid #ddeedd33}
+#fieldOptions{display:flex;gap:9px;padding-top:20px;clear:both}
+#fieldDesk button{font:600 clamp(15px,2.7vmin,20px)/1.12 bar;letter-spacing:.035em;color:inherit;padding:10px 12px;border:1px solid #d6fff945;background:#051115a3;min-height:54px;flex:1;white-space:normal;text-transform:uppercase}
+#fieldDesk button[aria-pressed=true]{border-color:var(--ink);background:var(--ink);color:#081e20}
+#fieldOptions small{display:block;color:inherit;font:500 10px mono;margin-bottom:4px;opacity:.73}
+#fieldDesk #fieldClose{position:absolute;top:5px;right:5px;font-size:26px;background:none;border:0;min-height:44px;width:44px}
+#fieldHelp{display:block;text-align:center;color:#a9bec1;font:500 10px mono;letter-spacing:.08em;margin-top:15px}
+body:has(#fieldDesk:not([hidden])) #hud,body.riding #hud{visibility:hidden}
+body:has(#menu:not([hidden])) #fieldDesk,body:has(#menu:not([hidden])) #driveUI,body:not(.engaged) #fieldDesk,body:not(.engaged) #driveUI{display:none}
+@media(max-height:450px){#fieldDesk article{padding:13px 19px}#fieldOptions{padding-top:9px}#fieldTitle{margin:7px 0}#fieldCode:not(:empty){margin-top:6px;padding:6px 0}#fieldHelp{margin-top:8px}}
+@media(max-width:510px){#fieldOptions{flex-direction:column}#fieldOptions small{display:inline;margin-right:10px}#fieldDesk button{min-height:46px}}
+#driveUI{position:absolute;inset:0;pointer-events:none;text-align:center;z-index:4;font:600 20px bar;letter-spacing:.06em;text-transform:uppercase;background:linear-gradient(#02111f6b,transparent 22%,transparent 78%,#03121c96)}
+#driveUI b,#driveUI span{display:inline-block;background:#091622d9;border-bottom:2px solid #f2ae49;padding:8px 18px;margin-top:6vh}
+#driveUI b[data-hit]{color:#fff;background:#951f14e6;border-color:#ffdf91}
+#driveUI span{position:absolute;bottom:6vh;left:50%;transform:translateX(-50%);font:500 12px mono;color:#ffe9b4}
+#driveUI button{position:absolute;bottom:9vh;left:6vw;width:90px;height:74px;font-size:38px;pointer-events:auto;background:#061116ab;border:1px solid #ebfcff88;border-radius:20px}
+#driveUI #turnRight{left:auto;right:6vw}
+#driveUI #drivePause{bottom:auto;top:4vh;left:auto;right:4vw;width:50px;height:50px;font-size:19px;border-radius:6px}
+
+</style><link rel="preload" href="./media/game-cd61fe9649c1a641.js" as="script"></head><body>
 <div id="shade"></div><div id="hurt"></div><div id="white"></div>
 <main id="front" aria-label="Main menu">
   <div class="weather" aria-hidden="true"></div>
@@ -1756,6 +1785,11 @@ body:not(.engaged) #hud,
 <div id="ammo" role="button" aria-label="Change weapon"><svg id="swap" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 8h17l-5-5M21 16H4l5 5"/></svg><div id="type"><b id="weaponName">VX-30</b><span id="weaponType">AUTO</span></div><b id="rounds">30</b><span id="reserve">/ 180</span></div>
 <div id="touch"><button id="order" hidden>HOLD</button><div id="stick"><div id="nub"></div></div><button id="fire">FIRE</button><button id="zoom">AIM</button><button id="duck">DUCK</button><button id="refill">R</button></div>
 <div id="notice"></div><div id="hint"></div><div id="boss" hidden>HOSTILE GUNSHIP<div></div></div></div>
+<div id="fieldDesk" hidden role="dialog" aria-modal="true" aria-labelledby="fieldTitle"><article>
+<button id="fieldClose" aria-label="Step away">×</button><small id="fieldPlace"></small>
+<img id="fieldPhoto" alt="Nathan Cross" hidden><h2 id="fieldTitle"></h2><p id="fieldText"></p><strong id="fieldCode"></strong>
+<div id="fieldOptions"></div><small id="fieldHelp"></small></article></div>
+<div id="driveUI" hidden><b id="driveTask"></b><span id="driveGuide"></span><button id="turnLeft" aria-label="Steer left">‹</button><button id="turnRight" aria-label="Steer right">›</button><button id="drivePause" aria-label="Pause">II</button></div>
 <div id="menu" hidden><section><small>FRACTURE &nbsp; // &nbsp; OPERATION HIGHRISE</small><h1 id="title">PAUSED</h1><p id="stats"></p>
 <div id="xpTally"><span>THIS RUN &nbsp;<span id="runXP"></span></span><span id="careerXP"></span></div>
 <div id="guide"></div><button id="resume">RESUME</button><button id="retry" hidden>RETRY CHECKPOINT</button><button id="restart">RESTART MISSION</button><div id="pauseOptions"><button data-edit="bindings">CONTROLS</button><button data-edit="preferences">SETTINGS</button></div><button id="returnHome">MISSION SELECT</button></section></div>
@@ -1765,7 +1799,7 @@ body:not(.engaged) #hud,
   }
 </script>
 <script id="filmFiles" type="application/json">{"rescue":"./media/image-2b770f7eb5fa0649.jpg","airborne":"./media/film-f8bdcdc16d1103f8.mp3","01-in":"./media/film-0a22a1a589e75f17.mp4","harbor":"./media/film-bebdd0fc08ce66f8.mp4","vale":"./media/film-600ddc87c1678d4d.mp4","mako":"./media/film-3084debe5a134f5b.mp4","02-in":"./media/film-16a90c1eb6e823e7.mp4","02-out":"./media/film-8fd2d9bfc5448a0b.mp4","03-in":"./media/film-4576b7837f1e853d.mp4","03-out":"./media/film-c80d4ab3e63d868e.mp4","04-in":"./media/film-b9b015d122637227.mp4","04-out":"./media/film-a14e41fad9dfa2fe.mp4","05-in":"./media/film-639adb03fa50b32b.mp4","05-out":"./media/film-c91644c5be93d7bc.mp4","06-in":"./media/film-beb3cb0f93ecaee1.mp4","06-out":"./media/film-59f5e2bfa7f4c82d.mp4","07-in":"./media/film-59e3a26fbb06afe0.mp4","07-out":"./media/film-dc623e6202591a9e.mp4","08-in":"./media/film-cdc75a487a66adb0.mp4","08-out":"./media/film-0470477ba40ba03d.mp4","09-in":"./media/film-409b4907fecf2635.mp4","09-out":"./media/film-81e737cd6f83a256.mp4","10-in":"./media/film-c026b5d65d8bb345.mp4","10-out":"./media/film-c748cda877f7bc40.mp4"}</script><script id="audioBank" type="application/json"></script>
-<script src="./media/game-4fe09b830fff633c.js"></script><script src="/arcade-stats.js" defer></script>
+<script src="./media/game-cd61fe9649c1a641.js"></script><script src="../arcade-stats.js" defer></script>
 </body></html>
 
 <!--
