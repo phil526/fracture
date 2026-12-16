@@ -115,33 +115,42 @@ h1{font-size:54px;margin:5px 0 10px;line-height:1}
 @media(pointer:coarse){
   #utilities{transform:none}
   #utilities button{width:44px;height:44px}
-  #touch{
-    display:block;
+  /* Use actual hit areas for spacing, including the optional escort control. */
+  #hud{
+    --stick:min(calc(106px * var(--stick-scale)),24vw,46vh);
+    --key:min(calc(60px * var(--button-scale)),12vw,max(60px,calc((96vh - 126px) / 3)));
     --outside:7vw;
-    --inside:max(18vw,calc(var(--outside) + 94px));
+    --inside:max(18vw,calc(var(--outside) + var(--key) * 1.4 + 10px));
     --base:max(58px,17vh);
-    --step:max(68px,19vh);
+    --step:max(calc(var(--key) + 8px),19vh);
     --fire-base:max(74px,23vh);
+    --left-edge:calc(6vw + var(--stick) + 11px + var(--key));
+    --right-edge:calc(100vw - var(--inside) - var(--key));
   }
-  #touch>*{position:absolute;pointer-events:auto;background:#14202d77;border-radius:50%;border:1px solid #fff8;width:60px;height:60px;font-size:16px}
-  #stick{width:106px;height:106px;left:6%;bottom:max(72px,20%);display:grid;place-items:center}
-  #nub{width:42px;height:42px;border-radius:50%;background:#fff8}
-  #fire{right:var(--outside);bottom:var(--fire-base);width:84px;height:84px}
-  #duck{right:6%;bottom:max(48vh,calc(var(--fire-base) + 94px))}
+  #touch{display:block}
+  #touch>*{position:absolute;pointer-events:auto;background:#14202d77;border-radius:50%;border:1px solid #fff8;width:var(--key);height:var(--key);font-size:calc(var(--key) * .267);padding:0}
+  #stick{width:var(--stick);height:var(--stick);left:6%;bottom:max(72px,20%);display:grid;place-items:center}
+  #nub{width:calc(var(--stick) * 42 / 106);height:calc(var(--stick) * 42 / 106);border-radius:50%;background:#fff8}
+  #fire{right:var(--outside);bottom:var(--fire-base);width:calc(var(--key) * 1.4);height:calc(var(--key) * 1.4)}
+  #duck{right:6%;bottom:max(48vh,calc(var(--fire-base) + var(--key) * 1.4 + 10px))}
   #refill,#zoom,#order{right:var(--inside)}
   #refill{bottom:var(--base)}
   #zoom{bottom:calc(var(--base) + var(--step))}
   #order{bottom:calc(var(--base) + 2 * var(--step))}
-  #use{pointer-events:auto;top:64%;height:46px;min-width:60px;font-size:13px}
+  #hud #use{pointer-events:auto;top:64%;min-width:60px;font-size:13px;padding-inline:10px;
+    left:calc((var(--left-edge) + var(--right-edge)) / 2);
+    max-width:min(48vw,calc(var(--right-edge) - var(--left-edge) - 12px))}
   #patientKeys{display:none}
 }
-@media(pointer:coarse) and (min-width:551px) and (max-width:680px){
-  #use{left:46%;padding-inline:10px;font-size:12px}
+@media(pointer:coarse) and (max-width:680px) and (orientation:landscape){
+  #hud #use{font-size:12px;padding-inline:5px}
 }
-@media(pointer:coarse) and (max-width:550px){
-  #touch{--outside:4vw;--base:12vh;--step:max(68px,10vh);--fire-base:16vh}
-  #duck{bottom:calc(var(--fire-base) + max(94px,13vh))}
-  #use{top:40%}
+@media(pointer:coarse) and (max-width:680px) and (orientation:portrait){
+  #hud{--stick:min(calc(106px * var(--stick-scale)),40vw,33vh);
+    --key:min(calc(60px * var(--button-scale)),max(60px,18vw),14vh);
+    --outside:4vw;--base:12vh;--step:max(calc(var(--key) + 8px),10vh);--fire-base:16vh}
+  #duck{bottom:calc(var(--fire-base) + max(calc(var(--key) * 1.4 + 10px),13vh))}
+  #hud #use{left:50%;top:30%;max-width:62vw}
 }
 @media(max-width:850px),(max-height:530px){#patient{transform:scale(.74);transform-origin:top left;top:calc(4vh + 54px)}#radio{font-size:12px;width:45vw;top:81%}#speaker{font-size:9px}#instruction{top:70%;font-size:9px}#objective b{font-size:18px}#hint{top:58%}}
 
@@ -183,12 +192,13 @@ body:has(#lift:not([hidden])) #hud{display:none}
 #bearing{width:15px;height:15px;background:currentColor;clip-path:polygon(50% 0,100% 94%,50% 70%,0 94%)}
 #alertMeter{height:2px;position:absolute;bottom:0;left:0;width:100%;background:currentColor;transform-origin:left}
 @media(pointer:coarse){
- #grenade{pointer-events:auto;left:calc(6% + 117px);right:auto;bottom:max(61px,17vh);width:60px;height:60px;border-radius:50%;justify-content:center;background:#14202da8;border-color:#fff8;gap:3px}
+ #grenade{pointer-events:auto;left:calc(6% + var(--stick) + 11px);right:auto;bottom:max(61px,17vh);width:var(--key);height:var(--key);border-radius:50%;justify-content:center;background:#14202da8;border-color:#fff8;gap:3px;padding:0;font-size:calc(var(--key) / 3)}
  #grenade small{display:none}
+ body:not(.controller) #grenade svg{width:calc(var(--key) * .35);height:calc(var(--key) * .39)}
 }
-@media(pointer:coarse) and (max-width:680px){#grenade{bottom:4px;left:calc(50% - 30px);height:46px;border-radius:24px}}
-@media(pointer:coarse) and (min-width:551px) and (max-width:640px){#grenade{left:calc(3vw + 86px)}}
-@media(pointer:coarse) and (max-width:550px){#grenade{bottom:calc(max(72px,20%) + 118px);left:6%;height:60px;border-radius:50%}}
+@media(pointer:coarse) and (max-width:680px) and (orientation:portrait){
+  #grenade{bottom:calc(max(72px,20%) + var(--stick) + 12px);left:6%}
+}
 @media(max-width:680px),(max-height:460px){#threat{font-size:13px;letter-spacing:1px;top:26%;padding:3px 7px 5px;gap:5px}}
 @media(max-width:550px){#threat{top:29%}}
 /* The game canvas stays out of the tab order and out of view until deployment. */
@@ -969,6 +979,31 @@ body:not(.engaged) #hud,
   #menu #pauseOptions button {font-size:14px}
 }
 
+/* The preview and live HUD share the same size preferences. */
+:root { --stick-scale:1; --button-scale:1 }
+#touchSettings {border-bottom:1px solid #9eb3bd38;margin-bottom:8px}
+.sizeRow {display:grid; grid-template-columns:minmax(0,1fr) 90px; align-items:center; gap:15px; min-height:86px}
+.sizeExample {display:grid; place-items:center; height:86px}
+.sizeExample i {
+  display:grid; place-items:center; border:1px solid #bfd1dba6; border-radius:50%;
+  background:#26394b99; color:#f0f5f6; font:700 13px bar; letter-spacing:.05em;
+}
+#stickExample {width:calc(53px * var(--stick-scale));aspect-ratio:1}
+#stickExample:after {content:"";width:40%;aspect-ratio:1;border-radius:50%;background:#c3ced8aa}
+#buttonExample {width:calc(42px * var(--button-scale));aspect-ratio:1;font-size:calc(12px * var(--button-scale))}
+#touchSettings input {height:40px;margin:0}
+#touchSettings input::-webkit-slider-thumb {transform:scale(1.32)}
+.sizeFoot {display:flex;align-items:center;justify-content:space-between;gap:10px;margin:0 0 9px}
+#details #resetTouchSize {flex-shrink:0;width:auto;padding:0 12px;height:44px;font:700 15px bar;letter-spacing:.06em;border:1px solid #b6c5d13b}
+@media(max-width:440px),(max-height:480px){
+  .sizeRow {grid-template-columns:minmax(0,1fr) 66px;gap:9px;min-height:69px}
+  .sizeExample {height:68px}
+  .sizeExample i {transform:scale(.76)}
+  #touchSettings label {font-size:14px}
+  #touchSettings output {font-size:13px}
+  #details #resetTouchSize {font-size:14px;padding:0 7px}
+}
+
 #missions,
 #story {
   position: fixed;
@@ -1629,7 +1664,7 @@ body:has(#menu:not([hidden])) #fieldDesk,body:has(#menu:not([hidden])) #driveUI,
 #driveUI #turnRight{left:auto;right:6vw}
 #driveUI #drivePause{bottom:auto;top:4vh;left:auto;right:4vw;width:50px;height:50px;font-size:19px;border-radius:6px}
 
-</style><link rel="preload" href="./media/game-ca9ec4fd198726c8.js" as="script"></head><body>
+</style><link rel="preload" href="./media/game-79f5dcc5478b7d16.js" as="script"></head><body>
 <div id="shade"></div><div id="hurt"></div><div id="white"></div>
 <main id="front" aria-label="Main menu">
   <div class="weather" aria-hidden="true"></div>
@@ -1791,6 +1826,26 @@ body:has(#menu:not([hidden])) #fieldDesk,body:has(#menu:not([hidden])) #driveUI,
       <button id="resetBindings">RESET THIS LAYOUT</button>
     </div>
     <div id="preferences" hidden>
+      <div id="touchSettings" hidden>
+        <div class="sizeRow">
+          <div>
+            <label for="stickSize">Joystick size <output for="stickSize"></output></label>
+            <input id="stickSize" type="range" min="80" max="160" step="5" value="100"/>
+          </div>
+          <div class="sizeExample" aria-hidden="true"><i id="stickExample"></i></div>
+        </div>
+        <div class="sizeRow">
+          <div>
+            <label for="buttonSize">Action button size <output for="buttonSize"></output></label>
+            <input id="buttonSize" type="range" min="80" max="150" step="5" value="100"/>
+          </div>
+          <div class="sizeExample" aria-hidden="true"><i id="buttonExample">FIRE</i></div>
+        </div>
+        <div class="sizeFoot">
+          <p class="inputHelp">Sizes adapt to fit your screen.</p>
+          <button id="resetTouchSize">RESET SIZES</button>
+        </div>
+      </div>
       <label for="sensitivity"
         >Look sensitivity
         <output id="lookValue" for="sensitivity">100%</output></label
@@ -1890,7 +1945,7 @@ body:has(#menu:not([hidden])) #fieldDesk,body:has(#menu:not([hidden])) #driveUI,
   }
 </script>
 <script id="filmFiles" type="application/json">{"rescue":"./media/image-2b770f7eb5fa0649.jpg","airborne":"./media/film-f8bdcdc16d1103f8.mp3","01-in":"./media/film-0a22a1a589e75f17.mp4","harbor":"./media/film-bebdd0fc08ce66f8.mp4","vale":"./media/film-600ddc87c1678d4d.mp4","mako":"./media/film-3084debe5a134f5b.mp4","02-in":"./media/film-16a90c1eb6e823e7.mp4","02-out":"./media/film-8fd2d9bfc5448a0b.mp4","03-in":"./media/film-4576b7837f1e853d.mp4","03-out":"./media/film-c80d4ab3e63d868e.mp4","04-in":"./media/film-b9b015d122637227.mp4","04-out":"./media/film-a14e41fad9dfa2fe.mp4","05-in":"./media/film-639adb03fa50b32b.mp4","05-out":"./media/film-c91644c5be93d7bc.mp4","06-in":"./media/film-beb3cb0f93ecaee1.mp4","06-out":"./media/film-59f5e2bfa7f4c82d.mp4","07-in":"./media/film-59e3a26fbb06afe0.mp4","07-out":"./media/film-dc623e6202591a9e.mp4","08-in":"./media/film-cdc75a487a66adb0.mp4","08-out":"./media/film-0470477ba40ba03d.mp4","09-in":"./media/film-409b4907fecf2635.mp4","09-out":"./media/film-81e737cd6f83a256.mp4","10-in":"./media/film-c026b5d65d8bb345.mp4","10-out":"./media/film-c748cda877f7bc40.mp4"}</script><script id="audioBank" type="application/json"></script>
-<script src="./media/game-ca9ec4fd198726c8.js"></script><script src="../arcade-stats.js" defer></script>
+<script src="./media/game-79f5dcc5478b7d16.js"></script><script src="../arcade-stats.js" defer></script>
 </body></html>
 
 <!--
